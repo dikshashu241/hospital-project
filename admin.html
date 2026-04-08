@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<button onclick="logout()">Logout</button>
+
+<h2>Appointments</h2>
+<table border="1">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Mobile</th>
+      <th>Department</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody"></tbody>
+</table>
+
+<h2>Inquiries</h2>
+<ul id="inquiryList"></ul>
+
+<script src="js/admin.js"></script>
+
+<script>
+if(localStorage.getItem("isAdminLoggedIn") !== "true"){
+  window.location.href = "login.html";
+}
+
+function logout(){
+  localStorage.removeItem("isAdminLoggedIn");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
